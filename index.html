@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tubes AKA - Sortir Karyawan per Unit Bisnis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HRIS: Pengurutan Karyawan Berdasarkan Unit Bisnis</h1>
+      <p class="subtitle">Implementasi Shell Sort (Iteratif) vs Quick Sort (Rekursif) dengan Strategy Pattern</p>
+    </header>
+
+    <div class="card controls">
+      <div class="control-group">
+        <label for="algoSelect">Pilih Algoritma:</label>
+        <select id="algoSelect">
+          <option value="shell">Shell Sort (Iteratif)</option>
+          <option value="quick">Quick Sort (Rekursif)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="caseSelect">Pilih Skenario:</label>
+        <select id="caseSelect">
+          <option value="average">Average Case (Acak dari Dataset)</option>
+          <option value="best">Best Case (Terurut)</option>
+          <option value="worst">Worst Case (Hampir Terurut)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="sizeSelect">Ukuran Data (n):</label>
+        <select id="sizeSelect">
+          <option value="100">100</option>
+          <option value="1000">1.000</option>
+          <option value="5000">5.000</option>
+          <option value="10000">10.000</option>
+          <option value="50000">50.000</option>
+          <option value="100000">100.000</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button id="runBtn" class="btn-primary">Jalankan Pengurutan</button>
+        <button id="benchmarkAllBtn" class="btn-secondary">Uji Semua & Buat Grafik</button>
+      </div>
+    </div>
+
+    <div class="card metrics">
+      <h3>Hasil Eksekusi</h3>
+      <div class="metrics-grid">
+        <p><strong>Algoritma:</strong> <span id="resAlgo">-</span></p>
+        <p><strong>Waktu Eksekusi:</strong> <span id="resTime">-</span> ms</p>
+        <p><strong>Jumlah Perbandingan:</strong> <span id="resComp">-</span></p>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <h3>Grafik Waktu Eksekusi vs Ukuran Data</h3>
+      <div class="chart-container">
+        <canvas id="chartCanvas" width="800" height="380"></canvas>
+      </div>
+    </div>
+
+    <div class="card table-card">
+      <h3>Preview Hasil Urutan (10 Data Pertama)</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Business Unit</th>
+              <th>Title</th>
+              <th>Supervisor</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://unpkg.com/chart.js@4.4.0/dist/chart.umd.min.js"><\/script>');
+    }
+  </script>
+  <script src="data.js"></script>
+  <script src="algoritma.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
