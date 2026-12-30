@@ -1,4 +1,3 @@
-/* Reset & Base Styles */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,7 +5,7 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Segoe UI', tahoma, geneva, verdana, sans-serif;
   background-color: #f4f7f6;
   color: #333;
   line-height: 1.6;
@@ -14,13 +13,7 @@ body {
 }
 
 .container {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-
-header {
-  text-align: center;
+  max-width: center;
   margin-bottom: 30px;
 }
 
@@ -35,15 +28,6 @@ h1 {
   font-size: 0.95rem;
 }
 
-
-.card {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 24px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-}
-
 .card h3 {
   font-size: 1.2rem;
   margin-bottom: 16px;
@@ -51,7 +35,6 @@ h1 {
   border-bottom: 2px solid #eef2f5;
   padding-bottom: 8px;
 }
-
 
 .controls {
   display: grid;
@@ -87,7 +70,6 @@ h1 {
   border-color: #2196F3;
 }
 
-
 .button-group {
   display: flex;
   gap: 10px;
@@ -115,7 +97,7 @@ button:active {
 }
 
 .btn-primary:hover {
-  background-color: #e7d809;
+  background-color: #0066d6;
 }
 
 .btn-secondary {
@@ -127,7 +109,6 @@ button:active {
 .btn-secondary:hover {
   background-color: #1e88e5;
 }
-
 
 .metrics-grid {
   display: grid;
@@ -143,13 +124,17 @@ button:active {
   font-size: 0.95rem;
 }
 
-
 .chart-container {
   position: relative;
   height: 380px;
   width: 100%;
 }
 
+#chartCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
 
 .table-responsive {
   overflow-x: auto;
@@ -177,10 +162,9 @@ th {
 }
 
 tbody tr:hover {
-  background-color: #ff0000;
+  background-color: #f1f5f9;
 }
 
-/* Responsive adjustments */
 @media (max-width: 600px) {
   body {
     padding: 12px;

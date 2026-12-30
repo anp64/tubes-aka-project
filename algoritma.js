@@ -11,7 +11,6 @@ class ShellSort extends SortStrategy {
     let comparisons = 0;
     const n = arr.length;
     
-    
     const start = performance.now();
 
     for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
@@ -49,10 +48,8 @@ class QuickSort extends SortStrategy {
 
     const start = performance.now();
 
-    
     const recursiveSort = (low, high) => {
-      if (low < high) {
-        
+      while (low < high) {
         const pivot = arr[high].businessUnit.toLowerCase();
         let i = low - 1;
 
@@ -60,20 +57,24 @@ class QuickSort extends SortStrategy {
           comparisons++;
           if (arr[j].businessUnit.toLowerCase() <= pivot) {
             i++;
-           
             const temp = arr[i];
             arr[i] = arr[j];
             arr[j] = temp;
           }
         }
-        
+
         const temp = arr[i + 1];
         arr[i + 1] = arr[high];
         arr[high] = temp;
         const pi = i + 1;
 
-        recursiveSort(low, pi - 1);
-        recursiveSort(pi + 1, high);
+        if (pi - low < high - pi) {
+          recursiveSort(low, pi -1);
+          low = pi + 1;
+        } else {
+          recursiveSort(pi + 1, high);
+          high = pi - 1;
+        }
       }
     };
 
@@ -84,7 +85,7 @@ class QuickSort extends SortStrategy {
       sortedData: arr,
       timeMs: end - start,
       comparisons: comparisons,
-      algorithm: "Quick Sort (Rekursif)"
+      algorithm: "quick Sort(rekursif)"
     };
   }
 }

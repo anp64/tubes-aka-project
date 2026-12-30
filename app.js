@@ -73,19 +73,29 @@ function renderTable(data) {
   });
 }
 
-runBtn.addEventListener('click', () => {
+runBtn. addEventListener("click", () => {
   const algoKey = algoSelect.value;
   const scenario = caseSelect.value;
-  const size = parseInt(sizeSelect.value, 10);
+  const size =  parseInt(sizeSelect.value, 10);
 
-  const testData = buildTestData(size, scenario);
-  const result = sortContext.execute(algoKey, testData);
+  try {
+    const testData = buildTestData(size, scenario);
+    const result = sortContext.execute(algoKey, testData);
 
-  resAlgo.textContent = result.algorithm;
-  resTime.textContent = result.timeMs.toFixed(4);
-  resComp.textContent = result.comparisons.toLocaleString('id-ID');
+    resAlgo.textContent = result.algorithm;
+    resTime.textContent = result.timeMs.toFixed(4);
+    resComp.textContent = result.comparisons.toLocaleString("id-ID");
 
-  renderTable(result.sortedData);
+    renderTable(result.sortedData);
+  } catch (e) {
+    resAlgo.textContent = "gagal";
+    resTime.textContent = "-";
+    resComp.textContent = "-";
+    console.error("error saat sorting:", e);
+    alert (
+      "pengurutan gagal: " + e.message + ".coba ukuran lebih kecil atau skenario average."
+    );
+  }
 });
 
 let chartInstance = null;
@@ -132,7 +142,7 @@ function renderChart(labels, datasets) {
 }
 
 benchmarkAllBtn.addEventListener('click', () => {
-  const sizes = [100, 1000, 5000, 10000, 50000, 100000];
+  const sizes = [100, 200, 400, 600, 800, 1000];
   const scenario = caseSelect.value;
   const shellTimes = [];
   const quickTimes = [];
@@ -148,14 +158,25 @@ benchmarkAllBtn.addEventListener('click', () => {
       shellTimes.push(null);
     }
 
-    try {
-      const resQuick = sortContext.execute('quick', data);
-      quickTimes.push(resQuick.timeMs);
-    } catch (e) {
-      console.warn("Quick Sort gagal di n=" + size + " (kemungkinan stack overflow):", e.message);
+    if ((scenario === "best" || scenario === "worst") && size > 10000) {
+      console.warn(
+        `Quick sort dilewati di n=${size} skenario ${scenario} (0(n^2))`
+      );
       quickTimes.push(null);
+    } else {
+      try {
+        const resQuick = sortContext.execute("quick", data);
+        quickTimes.push(resQuick.timeMs);
+      } catch (e) {
+        console.warn(
+          "Quick Sort gagal di n=" + size + " (kemungkinan stack overflow):",
+          e.message
+        );
+        quickTimes.push(null);
+      }
     }
   });
+
 
   const labels = sizes.map((s) => s.toLocaleString('id-ID'));
 
